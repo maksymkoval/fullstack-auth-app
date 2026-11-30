@@ -8,11 +8,35 @@
       "Bash(pnpm typecheck*)",
       "Bash(pnpm --filter *)",
       "Bash(pnpm exec turbo *)",
+      "Bash(pnpm exec prettier *)",
       "Bash(pnpm install)",
       "Bash(git status)",
       "Bash(git diff*)",
       "Bash(git log*)",
       "Bash(docker ps*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/typecheck-gate.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format-check.sh"
+          }
+        ]
+      }
     ]
   }
 }
