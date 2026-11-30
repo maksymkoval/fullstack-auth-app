@@ -1,6 +1,7 @@
+import { randomUUID } from 'node:crypto';
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
 import { PrismaModule } from './prisma/prisma.module';
@@ -22,12 +23,34 @@ import { validateEnv } from './env.validation';
     // with @Throttle(...).
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
     // JSON logs with a request id on every line, for tracing a request
-    // across log entries. redact strips the auth header and password field
-    // so they never end up in log storage.
-    LoggerModule.forRoot({
-      pinoHttp: {
-        redact: ['req.headers.authorization', 'req.body.password'],
-      },
+    // across log entries. redact strips credentials so they never end up in
+    // log storage: the auth cookie (sent on every request, issued on login),
+    // any Authorization header, and the password field.
+    LoggerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        pinoHttp: {
+          // pino-http's default id is a per-process counter that restarts at 1,
+          // so ids would collide across restarts in the same log file.
+          genReqId: () => randomUUID(),
+          redact: [
+            'req.headers.cookie',
+            'res.headers["set-cookie"]',
+            'req.headers.authorization',
+            'req.body.password',
+          ],
+          // In dev, also write to apps/api/logs/api.log so tools outside this
+          // process (the logs-mcp server) can read them. Prod stays stdout-only.
+          ...(config.get<string>('NODE_ENV') !== 'production' && {
+            transport: {
+              targets: [
+                { target: 'pino/file', options: { destination: 1 } },
+                { target: 'pino/file', options: { destination: 'logs/api.log', mkdir: true } },
+              ],
+            },
+          }),
+        },
+      }),
     }),
     PrismaModule,
     UsersModule,
