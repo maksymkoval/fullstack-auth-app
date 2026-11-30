@@ -7,6 +7,10 @@
     "postgres-local": {
       "command": "npx",
       "args": ["-y", "@microsoft/postgres-mcp", "run"]
+    },
+    "api-logs": {
+      "command": "node",
+      "args": ["tools/logs-mcp/server.mts", "apps/api/logs/api.log"]
     }
   }
 }

@@ -115,7 +115,7 @@ Context for it; `useMe()` is the source of truth for "am I logged in."
   routine project commands (`pnpm dev/build/test/lint`, `git status/diff/log`,
   `docker ps`). `.claude/settings.local.json` is personal and gitignored —
   put your own overrides there, never in the shared file.
-- `.mcp.json` is also committed and declares two project-scoped MCP servers:
+- `.mcp.json` is also committed and declares three project-scoped MCP servers:
   - **playwright** — lets the agent drive a real browser (used for the a11y
     work in `apps/web/e2e/`).
   - **postgres-local** — query/inspect the local dev Postgres directly. The
@@ -130,6 +130,16 @@ Context for it; `useMe()` is the source of truth for "am I logged in."
     That's the general pattern for any DB-access MCP server here: what tool
     to run is project config; what it connects to and with which credentials
     is always personal/global.
+  - **api-logs** — our own server (`tools/logs-mcp/server.mts`) exposing
+    `recent_errors`, `recent_requests` and `request_logs` over the API's dev
+    log. It reads `apps/api/logs/api.log`, which the API writes only when
+    `NODE_ENV` isn't `production` — so it's empty until `pnpm dev` has run.
+    Runs via Node's native TS support (Node 22.18+). Never `console.log` in
+    it: stdout is the MCP protocol channel.
+- `.claude/settings.json` also registers two hooks (`.claude/hooks/`): a
+  `Stop` gate that blocks finishing while `pnpm typecheck` or
+  `pnpm format:check` fails, and a `PostToolUse` prettier check on each
+  edited file.
 
 ## What not to do
 
