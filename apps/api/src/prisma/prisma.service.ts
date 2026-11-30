@@ -9,10 +9,7 @@ import { PrismaClient } from '@prisma/client';
  * The repository layer uses this service; nothing else knows Prisma exists.
  */
 @Injectable()
-export class PrismaService
-  extends PrismaClient
-  implements OnModuleInit, OnModuleDestroy
-{
+export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   async onModuleInit(): Promise<void> {
     await this.$connect();
   }

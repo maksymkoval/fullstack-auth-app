@@ -13,10 +13,7 @@ export const loginSchema = z.object({
 });
 
 export const registerSchema = z.object({
-  name: z
-    .string()
-    .min(2, 'Name must be at least 2 characters')
-    .max(50, 'Name is too long'),
+  name: z.string().min(2, 'Name must be at least 2 characters').max(50, 'Name is too long'),
   email: z.string().email('Invalid email'),
   password: z
     .string()

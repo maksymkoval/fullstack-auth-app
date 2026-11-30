@@ -17,9 +17,11 @@ repo already uses for `users` (see `apps/api/src/users/` and
 2. **Prisma model** — add to `apps/api/prisma/schema.prisma`, matching the
    style of the existing `User` model (e.g. `@id @default(uuid())`,
    `@@map("snake_case_table_name")`). Generate a real migration:
+
    ```
    pnpm --filter api exec prisma migrate dev --name add_<resource>
    ```
+
    Never hand-write migration SQL, and never use `db push` for this — the
    project's convention is tracked migrations (see CLAUDE.md).
 

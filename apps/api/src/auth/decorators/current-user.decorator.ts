@@ -1,5 +1,5 @@
-import { createParamDecorator, ExecutionContext } from "@nestjs/common";
-import { UserEntity } from "../../users/entities/user.entity";
+import { createParamDecorator, ExecutionContext } from '@nestjs/common';
+import { UserEntity } from '../../users/entities/user.entity';
 
 /**
  * Custom parameter decorator. Pulls out the user that JwtStrategy

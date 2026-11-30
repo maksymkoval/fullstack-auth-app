@@ -29,8 +29,7 @@ export function LoginPage() {
     login.mutate(data, { onSuccess: () => navigate('/') });
   };
 
-  const serverError =
-    login.error instanceof ApiError ? login.error.message : null;
+  const serverError = login.error instanceof ApiError ? login.error.message : null;
 
   return (
     <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">

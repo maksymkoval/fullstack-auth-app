@@ -4,8 +4,8 @@
  * useUsers() → the list of all users (React Query gives isLoading/isError for free).
  * No useState/useEffect at all — React Query owns all the server state.
  */
-import { useMe, useLogout } from "../features/auth/hooks";
-import { useUsers } from "../features/users/hooks";
+import { useMe, useLogout } from '../features/auth/hooks';
+import { useUsers } from '../features/users/hooks';
 
 export function DashboardPage() {
   const { data: user } = useMe();
@@ -15,9 +15,7 @@ export function DashboardPage() {
   return (
     <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-slate-800">
-          Hi, {user?.name}! 👋
-        </h1>
+        <h1 className="text-2xl font-semibold text-slate-800">Hi, {user?.name}! 👋</h1>
         <button
           onClick={logout}
           className="rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-100"
@@ -27,14 +25,12 @@ export function DashboardPage() {
       </div>
       <p className="mt-1 text-sm text-slate-500">Signed in as {user?.email}</p>
 
-      <h2 className="mt-6 mb-3 text-lg font-semibold text-slate-800">
-        All users
-      </h2>
+      <h2 className="mt-6 mb-3 text-lg font-semibold text-slate-800">All users</h2>
 
       {isLoading && <p className="text-slate-500">Loading…</p>}
       {isError && (
         <p className="text-sm text-red-600">
-          {error instanceof Error ? error.message : "Failed to load"}
+          {error instanceof Error ? error.message : 'Failed to load'}
         </p>
       )}
 

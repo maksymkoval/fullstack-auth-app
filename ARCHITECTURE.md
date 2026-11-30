@@ -56,6 +56,7 @@ HTTP request
 ### Why three layers instead of one?
 
 Imagine that tomorrow you decide to move off Prisma onto a different ORM.
+
 - In a **bad** architecture, you'd have to rewrite every piece of code that runs a query.
 - In **ours** — you rewrite only `*.repository.ts`. Services and controllers
   don't change at all, because they know nothing about Prisma.
@@ -116,7 +117,7 @@ Nest itself creates the objects that are needed and "injects" them. Why?
 - **Testability.** In a test you swap in a fake `usersService` — and the
   service can be tested in isolation, with no real database.
 - **A single instance (singleton).** Nest creates a service once and reuses it.
-- **Loose coupling.** A class depends on a *type* (an interface), not on how
+- **Loose coupling.** A class depends on a _type_ (an interface), not on how
   that dependency happens to be constructed.
 
 This is arguably NestJS's single most important idea. Understand DI, and you
@@ -127,6 +128,7 @@ understand the framework.
 ## 4. Important patterns in this codebase
 
 ### Validation — a shared Zod schema, not a DTO class
+
 Request bodies are validated against the Zod schemas in
 `packages/shared/src` (`loginSchema`, `registerSchema`), applied per-route via
 `ZodValidationPipe` (see `apps/api/src/common/pipes/`). The same schema also
@@ -135,17 +137,20 @@ exactly one place the validation rule is written — not a backend DTO plus a
 separately-maintained frontend copy.
 
 ### Entity vs. the DB model
+
 `UserEntity` is what's safe to hand back to the client. The DB model `User`
 contains `passwordHash`; the entity doesn't. The service always maps one into
 the other. **Rule: the password hash never leaves the backend.**
 
 ### Guard — a route's gatekeeper
+
 `JwtAuthGuard` decides whether a request gets through. Attach
 `@UseGuards(JwtAuthGuard)` to a route, and it becomes protected. The logic for
-*checking* the token (`JwtStrategy`) is kept separate from the logic for
-*applying* that check (the Guard).
+_checking_ the token (`JwtStrategy`) is kept separate from the logic for
+_applying_ that check (the Guard).
 
 ### Strategy — how exactly to check
+
 `JwtStrategy` pulls the token out of the httpOnly `accessToken` cookie
 (falling back to an `Authorization` header for non-browser API clients),
 verifies its signature, and returns the user. Nest puts whatever it returns
@@ -187,18 +192,19 @@ touching what's already there. It scales.
 
 Notice the symmetry with the backend? The same principles apply:
 
-| Backend                        | Frontend                          | Shared role                       |
-|---------------------------------|------------------------------------|------------------------------------|
-| `*.repository` (DB access)     | `lib/api.ts` (backend access)     | the single place that "talks" to data |
-| `*.service` (logic)            | `hooks.ts` (React Query)          | holds the logic and the state     |
-| `*.controller` (HTTP)          | page components                   | a "thin" presentation layer       |
-| `Guard` (route protection)     | `ProtectedRoute`                  | keeps unauthenticated users out   |
+| Backend                    | Frontend                      | Shared role                           |
+| -------------------------- | ----------------------------- | ------------------------------------- |
+| `*.repository` (DB access) | `lib/api.ts` (backend access) | the single place that "talks" to data |
+| `*.service` (logic)        | `hooks.ts` (React Query)      | holds the logic and the state         |
+| `*.controller` (HTTP)      | page components               | a "thin" presentation layer           |
+| `Guard` (route protection) | `ProtectedRoute`              | keeps unauthenticated users out       |
 
 Components **never** call `fetch` directly — only through `authApi`, which goes
 through `apiRequest`. Same as a controller never writes SQL — it goes through
 the service.
 
 ### Auth state lives in the React Query cache
+
 There's no separate `AuthContext` — the current user is just the result of the
 `useMe()` query. Any component can read it via that hook, and React Query
 handles caching, refetching, and invalidation for it like any other server data.
@@ -252,9 +258,9 @@ architecture looks like in motion.
 ## 8. Good next steps for extending this
 
 1. **A new "Posts" feature.** Backend: `posts.module/controller/service/repository`
-   + a `Post` model in Prisma related to `User`. Frontend: a
-   `features/posts` folder. Copy the shape of `auth` and you'll immediately
-   know where everything goes.
+   - a `Post` model in Prisma related to `User`. Frontend: a
+     `features/posts` folder. Copy the shape of `auth` and you'll immediately
+     know where everything goes.
 2. **Roles (RBAC).** Add a `role` field to `User`, plus a custom `RolesGuard`
    and a `@Roles('admin')` decorator.
 3. **Refresh tokens.** A short-lived access token plus a long-lived refresh

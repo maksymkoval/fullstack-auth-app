@@ -7,14 +7,14 @@
  * refetching and invalidation for free. The React Query cache becomes our
  * "source of truth" for the current user — so a separate AuthContext is no longer needed.
  */
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
-import { authApi } from "./api";
-import type { User } from "@fullstack-auth-app/shared";
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
+import { authApi } from './api';
+import type { User } from '@fullstack-auth-app/shared';
 
 // Cache keys collected in one place so we don't typo a string somewhere.
 export const authKeys = {
-  me: ["auth", "me"] as const,
+  me: ['auth', 'me'] as const,
 };
 
 /**
@@ -63,6 +63,6 @@ export function useLogout() {
   return async () => {
     await authApi.logout();
     queryClient.clear();
-    navigate("/login");
+    navigate('/login');
   };
 }

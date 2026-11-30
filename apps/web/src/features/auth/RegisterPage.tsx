@@ -27,9 +27,7 @@ export function RegisterPage() {
   };
 
   const serverError =
-    registerMutation.error instanceof ApiError
-      ? registerMutation.error.message
-      : null;
+    registerMutation.error instanceof ApiError ? registerMutation.error.message : null;
 
   const inputClass =
     'rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200';
