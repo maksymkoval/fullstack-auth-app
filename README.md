@@ -23,6 +23,7 @@ fullstack-auth-app/
 All commands run from the repo root.
 
 ### 0. Prerequisites
+
 - Node.js 20+
 - pnpm 9 — the version is pinned in `package.json`, so the easiest way is
   `corepack enable` (ships with Node). Run `pnpm -v` once and answer `Y` if
@@ -30,11 +31,13 @@ All commands run from the repo root.
 - Docker (for PostgreSQL) — or your own PostgreSQL instance
 
 ### 1. Start the database
+
 ```bash
 docker compose up -d
 ```
 
 ### 2. Install and configure
+
 ```bash
 pnpm install
 cp apps/api/.env.example apps/api/.env
@@ -43,6 +46,7 @@ pnpm --filter api prisma:migrate     # creates the tables
 ```
 
 ### 3. Run both apps
+
 ```bash
 pnpm dev
 ```
@@ -60,7 +64,7 @@ The access token is set as an httpOnly cookie on login — it's never returned
 in the response body.
 
 | Method | Path             | Description                     | Auth |
-|--------|------------------|---------------------------------|------|
+| ------ | ---------------- | ------------------------------- | ---- |
 | POST   | `/auth/register` | Register a new user             | no   |
 | POST   | `/auth/login`    | Log in, sets the auth cookie    | no   |
 | POST   | `/auth/logout`   | Log out, clears the auth cookie | no   |
@@ -68,5 +72,6 @@ in the response body.
 | GET    | `/users`         | List of users                   | yes  |
 
 ## What to read next
+
 Open **ARCHITECTURE.md** — it walks through every layer in detail,
 the request flow from React to the database and back, and why everything is set up this way.
